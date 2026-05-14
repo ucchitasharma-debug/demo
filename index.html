@@ -1,0 +1,90 @@
+import streamlit as st
+import time
+
+# Page Configuration
+st.set_page_config(page_title="The Vibe Coding Era", layout="wide")
+
+# Custom CSS for "The Vibe"
+st.markdown("""
+    <style>
+    .main { background-color: #0e1117; color: #ffffff; }
+    .stButton>button { background-color: #6200ee; color: white; border-radius: 20px; }
+    .vibe-card { padding: 20px; border-radius: 15px; background: #1e1e26; border: 1px solid #3e3e4b; }
+    </style>
+    """, unsafe_allow_html=True)
+
+## --- HEADER SECTION ---
+st.title("✨ Welcome to the Vibe Coding Era")
+st.subheader("Where intent is the new syntax.")
+
+## --- INTERACTIVE DEMO ---
+st.markdown("### 🛠️ Step 1: Simulate the 'Vibe' Loop")
+col1, col2 = st.columns(2)
+
+with col1:
+    user_intent = st.text_area(
+        "Describe your 'Vibe' (e.g., 'A neon-themed fitness tracker that motivates me with 80s movie quotes')",
+        placeholder="Enter your vision here..."
+    )
+    vibe_strength = st.slider("Vibe Intensity (AI creativity level)", 0, 100, 80)
+
+with col2:
+    if st.button("Generate from Vibe"):
+        if user_intent:
+            with st.status("Analyzing vibes...", expanded=True) as status:
+                st.write("Interpretating natural language...")
+                time.sleep(1)
+                st.write("Drafting architecture based on intent...")
+                time.sleep(1)
+                st.write("Synthesizing code blocks...")
+                time.sleep(1)
+                status.update(label="Vibe Check Passed! ✅", state="complete")
+            
+            st.success(f"Success! Your vision for '{user_intent}' has been scaffolded.")
+            st.code(f"""
+# AI Generated Scaffold (Vibe-Logic)
+class VibeApp:
+    def __init__(self):
+        self.aesthetic = 'Neon-80s'
+        self.creativity_index = {vibe_strength / 100}
+        
+    def execute(self):
+        print("Launching: {user_intent}")
+            """, language="python")
+        else:
+            st.warning("Please describe a vibe first!")
+
+## --- EDUCATIONAL CONTENT ---
+st.divider()
+
+st.header("🌐 How Vibe Coding is Reshaping CS")
+
+tab1, tab2, tab3 = st.tabs(["The Concept", "The Impact", "The Risks"])
+
+with tab1:
+    st.markdown("""
+    **What is Vibe Coding?**
+    Coined in 2025, it describes a workflow where the developer focuses on the **outcome** while AI handles the **syntax**. 
+    * **Traditional:** You → Compiler → Debugger.
+    * **Vibe:** You → Intent → AI → Iteration.
+    """)
+    st.info("💡 Pro Tip: In 2026, 41% of global code is now AI-generated.")
+
+with tab2:
+    st.markdown("### The Structural Shift")
+    st.write("Vibe coding is building on the CS world in three major ways:")
+    st.markdown("""
+    1. **Democratization:** Non-technical founders can now build functional MVPs.
+    2. **Velocity:** Prototyping that took weeks now takes hours.
+    3. **Abstraction:** We are moving further away from 'bare metal' to 'pure thought' programming.
+    """)
+
+with tab3:
+    st.markdown("### The 'Vibe' Reality Check")
+    st.error("It's not all magic. Current challenges include:")
+    st.write("- **Security:** AI may hallucinate insecure code patterns.")
+    - **Maintainability:** 'Spaghetti code' is easier to generate than to fix.")
+    - **Loss of Depth:** Junior devs might miss out on foundational logic.")
+
+st.sidebar.markdown("---")
+st.sidebar.write("Built with 💜 and Vibe Coding principles.")
